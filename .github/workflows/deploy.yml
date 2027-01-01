@@ -43,6 +43,8 @@ jobs:
           # the client bundle, so the token must be read-only.
           PUBLIC_DIRECTUS_URL: ${{ secrets.PUBLIC_DIRECTUS_URL }}
           PUBLIC_DIRECTUS_TOKEN: ${{ secrets.PUBLIC_DIRECTUS_TOKEN }}
+          # ZoteroGeoViewer demos: read-only key, that group only
+          PUBLIC_ZOTERO_API_KEY: ${{ secrets.PUBLIC_ZOTERO_API_KEY }}
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

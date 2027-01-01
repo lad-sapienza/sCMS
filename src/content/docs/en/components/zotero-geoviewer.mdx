@@ -9,7 +9,7 @@ import { ZoteroGeoViewer } from '@lad-sapienza/scms-core/components/ZoteroGeoVie
 import Example from '@components/Example.astro';
 import TableOfContents from '@lad-sapienza/scms-core/components/TableOfContents/TableOfContents.astro';
 
-The `ZoteroGeoViewer` component connects to a public [Zotero](https://www.zotero.org/) group library and displays its items on an interactive map. Items are matched to geographic locations via Zotero tags. A tag-based filter, live statistics panel, and recent-items preview are included.
+The `ZoteroGeoViewer` component connects to a [Zotero](https://www.zotero.org/) group library and displays its items on an interactive map. Items are matched to geographic locations via Zotero tags. A tag-based filter, live statistics panel, and recent-items preview are included.
 
 <TableOfContents title="On this page" />
 
@@ -19,7 +19,7 @@ The `ZoteroGeoViewer` component connects to a public [Zotero](https://www.zotero
 
 <Example title="Minimal usage" codeWidth='full'>
   <Fragment slot="intro">
-    Connect to any public Zotero group by passing its numeric `groupId`. All other props are optional.
+    Connect to a Zotero group by passing its numeric `groupId`. All other props are optional; non-public groups also need an [API key](#non-public-libraries).
   </Fragment>
 
   <Fragment slot="code">
@@ -104,10 +104,8 @@ The `ZoteroGeoViewer` component connects to a public [Zotero](https://www.zotero
 - Client-side filtering for instant response
 
 ### Live Statistics
-- Total items in the library
-- Number of georeferenced items
-- Number of unique locations
-- Updates automatically as you filter
+- Total items in the library (attachments and notes excluded)
+- Number of distinct georeferenced items
 
 ### Recent Items Preview
 - Shows the latest additions to the library
@@ -159,6 +157,7 @@ The `ZoteroGeoViewer` component connects to a public [Zotero](https://www.zotero
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `groupId` | `number` | — | **Required.** Zotero group library ID |
+| `apiKey` | `string` | `PUBLIC_ZOTERO_API_KEY` | API key for non-public libraries |
 | `layout` | `LayoutType` | `'8x4'` | Map/sidebar split (see Layout Options above) |
 | `mapHeight` | `string` | — | CSS height for the map panel |
 | `mapCenter` | `string` | — | Initial center as `"lng,lat,zoom"` |
@@ -182,6 +181,14 @@ import { ZoteroGeoViewer } from '@lad-sapienza/scms-core/components/ZoteroGeoVie
   client:idle
 />
 ```
+
+---
+
+## Non-public libraries
+
+Set `PUBLIC_ZOTERO_API_KEY` in `.env` (and as a secret in your CI build), or pass the `apiKey` prop. Requires a scms-core version newer than 0.3.4.
+
+**The key is not secret.** The viewer queries Zotero from the browser, so any visitor can read the key and use it. Create a dedicated key in your [Zotero settings](https://www.zotero.org/settings/keys) with no access to your personal library, default group permissions set to *None*, and *Read Only* on this group alone. The "view in library" links still require a Zotero login with membership of the group.
 
 ---
 
